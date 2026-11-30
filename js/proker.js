@@ -1,10 +1,3 @@
-/* ============================================================
-   Timeline program kerja + kartu divisi — js/proker.js
-   Dipakai di struktur.html. Butuh:
-   - js/data-kegiatan.js  (window.KEGIATAN_KEMATIF)
-   - skrip struktur.html  (daftar `posisi` dan fungsi `pasangFoto`)
-   Murni HTML + CSS + JS, tanpa library.
-   ============================================================ */
 (function () {
     "use strict";
 

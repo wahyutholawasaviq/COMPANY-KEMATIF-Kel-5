@@ -1,25 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Struktur Anggota - KEMATIF</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/proker.css">
-<link rel="stylesheet" href="css/struktur.css">
-</head>
-<body>
-
-<header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Struktur Anggota - KEMATIF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/proker.css" />
+    <link rel="stylesheet" href="css/struktur.css" />
+  </head>
+  <body>
+    <header>
       <img src="assets/logo-kematif.png" alt="Logo KEMATIF" />
       <div class="judul">
         <h4>Himpunan Prodi Keluarga Mahasiswa Teknik Informatika</h4>
         <p>Politeknik Negeri Jember</p>
       </div>
 
-       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        ☰
+      </button>
 
       <nav id="navMenu">
         <ul>
@@ -32,68 +36,126 @@
       </nav>
     </header>
 
-<main id="struktur">
-  <h1>Struktur Anggota<br>Kema<span>tif</span></h1>
-  <p class="sub">Klik salah satu lingkaran untuk melihat fungsi divisinya.</p>
+    <main id="struktur">
+      <h1>Struktur Anggota<br />Kema<span>tif</span></h1>
+      <p class="sub">
+        Klik salah satu lingkaran untuk melihat fungsi divisinya.
+      </p>
 
-  <div class="chart" id="chart">
-    <svg class="lines" id="lines" viewBox="0 0 760 640" preserveAspectRatio="none" aria-hidden="true"></svg>
-  </div>
-</main>
+      <div class="chart" id="chart">
+        <svg
+          class="lines"
+          id="lines"
+          viewBox="0 0 760 640"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+      </div>
+    </main>
 
-<section class="pk" id="proker" aria-labelledby="pk-judul">
-  <div class="pk-kepala">
-    <h2 id="pk-judul">Timeline Program Kerja</h2>
-    <p>Jejak kegiatan KEMATIF dari waktu ke waktu. Geser ke samping atau pilih divisi untuk menyaring.</p>
-  </div>
+    <section class="pk" id="proker" aria-labelledby="pk-judul">
+      <div class="pk-kepala">
+        <h2 id="pk-judul">Timeline Program Kerja</h2>
+        <p>
+          Jejak kegiatan KEMATIF dari waktu ke waktu. Geser ke samping atau
+          pilih divisi untuk menyaring.
+        </p>
+      </div>
 
-  <div class="pk-chip-wrap" id="pk-chip" role="group" aria-label="Filter divisi"></div>
+      <div
+        class="pk-chip-wrap"
+        id="pk-chip"
+        role="group"
+        aria-label="Filter divisi"
+      ></div>
 
-  <div class="pk-panggung">
-    <button class="pk-panah" id="pk-kiri" type="button" aria-label="Geser ke kiri">‹</button>
-    <div class="pk-timeline" id="pk-timeline" tabindex="0" aria-label="Timeline program kerja"></div>
-    <button class="pk-panah" id="pk-kanan" type="button" aria-label="Geser ke kanan">›</button>
-  </div>
+      <div class="pk-panggung">
+        <button
+          class="pk-panah"
+          id="pk-kiri"
+          type="button"
+          aria-label="Geser ke kiri"
+        >
+          ‹
+        </button>
+        <div
+          class="pk-timeline"
+          id="pk-timeline"
+          tabindex="0"
+          aria-label="Timeline program kerja"
+        ></div>
+        <button
+          class="pk-panah"
+          id="pk-kanan"
+          type="button"
+          aria-label="Geser ke kanan"
+        >
+          ›
+        </button>
+      </div>
 
-  <div class="pk-bagian-divisi">
-    <div class="pk-kepala">
-      <h2>Kenali Divisi Kami</h2>
-      <p>Ketuk kartu untuk membalik dan melihat tugas serta program kerja tiap divisi.</p>
+      <div class="pk-bagian-divisi">
+        <div class="pk-kepala">
+          <h2>Kenali Divisi Kami</h2>
+          <p>
+            Ketuk kartu untuk membalik dan melihat tugas serta program kerja
+            tiap divisi.
+          </p>
+        </div>
+        <div class="pk-kartu-grid" id="pk-divisi"></div>
+      </div>
+    </section>
+
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="m-judul"
+      >
+        <button class="close" id="close" type="button" aria-label="Tutup">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="m-photo" id="m-photo"></div>
+        <div class="m-info">
+          <span class="tag" id="m-tag"></span>
+          <h2 id="m-judul"></h2>
+          <p id="m-desc"></p>
+          <h3>Tugas utama</h3>
+          <ul id="m-tugas"></ul>
+        </div>
+      </div>
     </div>
-    <div class="pk-kartu-grid" id="pk-divisi"></div>
-  </div>
-</section>
 
-<div class="overlay" id="overlay" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-judul">
-    <button class="close" id="close" type="button" aria-label="Tutup">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <div class="m-photo" id="m-photo"></div>
-    <div class="m-info">
-      <span class="tag" id="m-tag"></span>
-      <h2 id="m-judul"></h2>
-      <p id="m-desc"></p>
-      <h3>Tugas utama</h3>
-      <ul id="m-tugas"></ul>
-    </div>
-  </div>
-</div>
-
-<footer>
+    <footer>
       <div class="footer-atas">
         <div>
-          <img src="assets/logo-kematif.png" alt="Logo KEMATIF" width="100"/>
+          <img src="assets/logo-kematif.png" alt="Logo KEMATIF" width="100" />
 
-        <p>
-          Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari,
-          Kabupaten Jember, Jawa Timur 68121
-        </p>
+          <p>
+            Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari,
+            Kabupaten Jember, Jawa Timur 68121
+          </p>
 
-        <div>
-          <a href="https://www.instagram.com/kematif_polije/" target="_blank">Instagram</a>
-          <a href="https://www.tiktok.com/@kematif_polije" target="_blank">TikTok</a>
-        </div>
+          <div>
+            <a href="https://www.instagram.com/kematif_polije/" target="_blank"
+              >Instagram</a
+            >
+            <a href="https://www.tiktok.com/@kematif_polije" target="_blank"
+              >TikTok</a
+            >
+          </div>
         </div>
 
         <div>
@@ -105,166 +167,13 @@
             <li><a href="login.html">Login</a></li>
           </ul>
         </div>
-
       </div>
 
-        <p class="copyright">©COMPANY KEMATIF</p>
+      <p class="copyright">©COMPANY KEMATIF</p>
     </footer>
 
-<script>
-    const header = document.querySelector("header");
-let tinggiHeader = header.offsetHeight;
-
-window.addEventListener("resize", () => {
-  tinggiHeader = header.offsetHeight;
-});
-
-window.addEventListener("scroll", () => {
-  const posisiScroll = window.scrollY;
-
-  if (posisiScroll <= tinggiHeader) {
-    header.style.transition = "none";
-    header.style.transform = `translateY(-${posisiScroll}px)`;
-    header.classList.remove("muncul");
-  } else {
-    header.style.transition = "transform 0.35s ease, box-shadow 0.35s ease";
-    header.style.transform = "translateY(0)";
-    header.classList.add("muncul");
-  }
-});
-
-/* ===== Hamburger menu ===== */
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
-
-function setMenu(buka) {
-  navMenu.classList.toggle("active", buka);
-  menuToggle.textContent = buka ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", buka);
-  tinggiHeader = header.offsetHeight;
-}
-
-menuToggle.addEventListener("click", () => {
-  setMenu(!navMenu.classList.contains("active"));
-});
-
-navMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenu(false));
-});
-
-document.addEventListener("click", (e) => {
-  if (!header.contains(e.target)) setMenu(false);
-});
-  const FOLDER = 'assets/divisi/';
-  const EKSTENSI = ['jpg', 'jpeg', 'png', 'webp'];
-
-  const posisi = [
-    { id: 'kahim',     foto: 'kahim',     nama: 'Kahim dan Wakahim', x: 380, y: 78,  cls: 'top',
-      info: 'Memimpin dan mengarahkan seluruh kegiatan organisasi serta mewakili himpunan.',
-      tugas: ['Menetapkan arah dan program kerja', 'Memimpin rapat pengurus', 'Mewakili himpunan ke pihak luar'] },
-    { id: 'sekre',     foto: 'sekretaris', nama: 'Sekretaris',       x: 565, y: 245, cls: 'mid',
-      info: 'Mengelola administrasi dan dokumentasi organisasi.',
-      tugas: ['Surat-menyurat dan arsip', 'Notulensi rapat', 'Pendataan anggota'] },
-    { id: 'bendahara', foto: 'bendahara', nama: 'Bendahara',         x: 195, y: 245, cls: 'mid',
-      info: 'Mengelola keuangan dan kas organisasi secara transparan.',
-      tugas: ['Pencatatan pemasukan dan pengeluaran', 'Penagihan iuran kas', 'Laporan keuangan berkala'] },
-    { id: 'kwu',       foto: 'kwu',       nama: 'KWU',               x: 565, y: 405, cls: 'mid',
-      info: 'Kewirausahaan: mengembangkan usaha untuk mendukung dana organisasi.',
-      tugas: ['Perencanaan usaha himpunan', 'Penjualan merchandise', 'Kerja sama sponsor'] },
-    { id: 'kominfo',   foto: 'kominfo',   nama: 'Kominfo',           x: 195, y: 405, cls: 'mid',
-      info: 'Komunikasi dan informasi: pengelolaan media dan publikasi.',
-      tugas: ['Pengelolaan media sosial', 'Desain publikasi', 'Dokumentasi kegiatan'] },
-    { id: 'psdm',      foto: 'psdm',      nama: 'PSDM',              x: 290, y: 565, cls: 'mid',
-      info: 'Pengembangan Sumber Daya Mahasiswa: membina dan mengembangkan anggota.',
-      tugas: ['Pelatihan dan pembinaan', 'Kaderisasi anggota', 'Evaluasi kinerja pengurus'] },
-    { id: 'humas',     foto: 'humas',     nama: 'Humas',             x: 470, y: 565, cls: 'mid',
-      info: 'Hubungan masyarakat: menjalin relasi dengan pihak internal dan eksternal.',
-      tugas: ['Hubungan dengan jurusan dan himpunan lain', 'Kerja sama dan kunjungan', 'Penyambutan tamu kegiatan'] },
-    { id: 'kabinet',   foto: 'kabinet',   nama: 'Kabinet Nawadikara', x: 380, y: 322, cls: 'center',
-      info: 'Kabinet Nawadikara adalah susunan pengurus KEMATIF periode ini yang bekerja bersama dalam satu struktur yang terarah.',
-      tugas: ['Pimpinan: Kahim dan Wakahim', 'Inti: Sekretaris dan Bendahara', 'Divisi: PSDM, Humas, KWU, Kominfo'] },
-  ];
-
-  // Pasang gambar dengan mencoba beberapa ekstensi; panggil onFail jika semuanya gagal.
-  function pasangFoto(base, onOk, onFail) {
-    let i = 0;
-    const img = new Image();
-    img.alt = '';
-    img.onload = () => onOk(img);
-    img.onerror = () => { i++; if (i < EKSTENSI.length) img.src = FOLDER + base + '.' + EKSTENSI[i]; else onFail(); };
-    img.src = FOLDER + base + '.' + EKSTENSI[0];
-  }
-
-  const chart = document.getElementById('chart');
-  const svg = document.getElementById('lines');
-  const pusat = posisi.find(p => p.id === 'kabinet');
-
-  // Garis radial dari pusat ke setiap bagian
-  posisi.filter(p => p !== pusat).forEach(p => {
-    const l = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    l.setAttribute('d', `M${pusat.x} ${pusat.y} L${p.x} ${p.y}`);
-    svg.append(l);
-  });
-
-  posisi.forEach(p => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'node ' + p.cls;
-    b.style.left = (p.x / 760 * 100) + '%';
-    b.style.top = (p.y / 640 * 100) + '%';
-    b.setAttribute('aria-label', 'Lihat divisi ' + p.nama);
-    const label = document.createElement('span');
-    label.className = 'label';
-    label.textContent = p.nama;
-    b.append(label);
-    pasangFoto(p.foto, (img) => b.prepend(img), () => b.classList.add('nofoto'));
-    b.addEventListener('click', () => buka(p, b));
-    chart.append(b);
-  });
-
-  // Modal
-  const overlay = document.getElementById('overlay');
-  const mPhoto = document.getElementById('m-photo');
-  let pemicu = null;
-
-  function buka(p, tombol) {
-    pemicu = tombol;
-    document.getElementById('m-tag').textContent = p.id === 'kabinet' ? 'Kabinet' : 'Divisi';
-    document.getElementById('m-judul').textContent = p.nama;
-    document.getElementById('m-desc').textContent = p.info;
-    const ul = document.getElementById('m-tugas');
-    ul.replaceChildren();
-    p.tugas.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
-
-    mPhoto.replaceChildren();
-    const big = document.createElement('div');
-    big.className = 'big';
-    big.textContent = p.nama;
-    mPhoto.append(big);
-    pasangFoto(p.foto, (img) => { big.remove(); mPhoto.append(img); }, () => {});
-
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock');
-    document.getElementById('close').focus();
-  }
-
-  function tutup() {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lock');
-    if (pemicu) pemicu.focus();
-  }
-
-  document.getElementById('close').addEventListener('click', tutup);
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) tutup(); });
-  document.addEventListener('keydown', (e) => {
-    if (!overlay.classList.contains('open')) return;
-    if (e.key === 'Escape') tutup();
-    if (e.key === 'Tab') { e.preventDefault(); document.getElementById('close').focus(); }
-  });
-</script>
-<script src="js/data-kegiatan.js"></script>
-<script src="js/proker.js"></script>
-</body>
+    <script src="js/struktur.js"></script>
+    <script src="js/data-kegiatan.js"></script>
+    <script src="js/proker.js"></script>
+  </body>
 </html>

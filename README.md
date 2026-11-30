@@ -8,11 +8,12 @@ Buka `index.html` di browser. Tidak perlu instalasi apa pun.
 ## Struktur folder
 ```
 ├─ index.html              Beranda (semua pengguna)
-├─ login.html              Login anggota
 ├─ struktur.html           Struktur anggota
+├─ login.html              Login anggota
 ├─ beranda-anggota.html    Beranda anggota (setelah login)
 ├─ kas-anggota.html        Kas anggota
 ├─ keuangan-anggota.html   Keuangan organisasi
+├─ kegiatan-anggota.html   Kegiatan organisasi
 ├─ css/
 │  ├─ kalender.css, grafik.css, proker.css   Gaya fitur baru
 │  ├─ beranda.css          Gaya index.html
