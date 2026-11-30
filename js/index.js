@@ -1,4 +1,4 @@
-    const header = document.querySelector("header");
+const header = document.querySelector("header");
       let tinggiHeader = header.offsetHeight; // Mengukur tinggi asli header secara otomatis
 
       window.addEventListener("resize", () => {
@@ -45,3 +45,27 @@
       document.addEventListener("click", (e) => {
         if(!header.contains(e.target)) setMenu(false);
       });
+
+/* Animasi muncul halus saat elemen masuk layar */
+const itemReveal = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const pengamat = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("tampil");
+          pengamat.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 },
+  );
+
+  itemReveal.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    pengamat.observe(el);
+  });
+} else {
+  itemReveal.forEach((el) => el.classList.add("tampil"));
+}
