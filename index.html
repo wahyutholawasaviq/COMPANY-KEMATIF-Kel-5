@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Company Profile KEMATIF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/index.css" />
   </head>
   <body>
@@ -21,71 +27,90 @@
       <nav id="navMenu">
         <ul>
           <li><a href="#beranda">Beranda</a></li>
-          <li><a href="#tentang-kami">Tentang kami</a></li>
-          <li><a href="#acara">acara</a></li>
+          <li><a href="#tentang-kami">Tentang Kami</a></li>
+          <li><a href="#acara">Acara</a></li>
           <li><a href="#struktur">Struktur</a></li>
-          <li><a href="login.html">Login</a></li>
+          <li><a class="nav-login" href="login.html">Login</a></li>
         </ul>
       </nav>
-    </header> 
+    </header>
 
     <main>
-      <section id="beranda">
-        <h2>Himpunan Prodi Keluarga Mahasiswa Teknik Informatika</h2>
-        <h1>Selamat Datang di KEMATIF</h1>
-        <p>
-          Himpunan Prodi Keluarga Mahasiswa Teknik Informatika Politeknik Negeri
-          Jember
-        </p>
-
-        <div>
-          <a href="#acara">Jelajahi Acara</a>
-          <a href="struktur.html">Lihat Struktur</a>
+      <!-- Beranda -->
+      <section id="beranda" class="hero">
+        <div class="hero-deco">
+          <div class="hero-glow hero-glow-1"></div>
+          <div class="hero-glow hero-glow-2"></div>
         </div>
 
-        <div>
+        <div class="hero-teks">
+          <span class="hero-chip">Himpunan Prodi Keluarga Mahasiswa Teknik Informatika</span>
+          <h1>Selamat Datang di <em>KEMATIF</em></h1>
+          <p>
+            Himpunan Prodi Keluarga Mahasiswa Teknik Informatika Politeknik
+            Negeri Jember
+          </p>
+
+          <div class="hero-aksi">
+            <a class="btn btn-terang" href="#acara">Jelajahi Acara</a>
+            <a class="btn btn-garis" href="struktur.html">Lihat Struktur</a>
+          </div>
+        </div>
+
+        <div class="hero-foto">
           <img src="assets/beranda/hero.png" alt="Foto Anggota KEMATIF" />
         </div>
       </section>
 
-      <section>
-        <h2>LAYANAN KEMATIF</h2>
+      <!-- Layanan -->
+      <section class="layanan">
+        <div class="judul-seksi">
+          <span class="eyebrow">Yang Kami Tawarkan</span>
+          <h2>Layanan KEMATIF</h2>
+        </div>
 
-        <article>
-          <h3>Kolaborasi</h3>
-          <p>
-            Berbagai proyek dan kegiatan bersama untuk mencapai tujuan bersama
-            dan memperluas jaringan.
-          </p>
-        </article>
+        <div class="grid-layanan">
+          <article class="kartu reveal">
+            <span class="ikon">01</span>
+            <h3>Kolaborasi</h3>
+            <p>
+              Berbagai proyek dan kegiatan bersama untuk mencapai tujuan
+              bersama dan memperluas jaringan.
+            </p>
+          </article>
 
-        <article>
-          <h3>Kepemimpinan</h3>
-          <p>
-            Pengembangan keterampilan kepemimpinan dan manajerial dengan efektif
-            dan berintegritas.
-          </p>
-        </article>
+          <article class="kartu reveal">
+            <span class="ikon">02</span>
+            <h3>Kepemimpinan</h3>
+            <p>
+              Pengembangan keterampilan kepemimpinan dan manajerial dengan
+              efektif dan berintegritas.
+            </p>
+          </article>
 
-        <article>
-          <h3>Komunitas</h3>
-          <p>
-            Ruang bagi mahasiswa untuk berinteraksi, berbagi ide, dan saling
-            mendukung dalam lingkungan positif.
-          </p>
-        </article>
+          <article class="kartu reveal">
+            <span class="ikon">03</span>
+            <h3>Komunitas</h3>
+            <p>
+              Ruang bagi mahasiswa untuk berinteraksi, berbagi ide, dan saling
+              mendukung dalam lingkungan positif.
+            </p>
+          </article>
 
-        <article>
-          <h3>Aspiratif</h3>
-          <p>
-            Menumbuhkan semangat dan dorongan untuk mencapai tujuan yang lebih
-            tinggi.
-          </p>
-        </article>
+          <article class="kartu reveal">
+            <span class="ikon">04</span>
+            <h3>Aspiratif</h3>
+            <p>
+              Menumbuhkan semangat dan dorongan untuk mencapai tujuan yang
+              lebih tinggi.
+            </p>
+          </article>
+        </div>
       </section>
 
+      <!-- Tentang Kami -->
       <section id="tentang-kami">
-        <div class="tk-card">
+        <div class="tk-card reveal">
           <div class="tk-glow tk-glow-1"></div>
           <div class="tk-glow tk-glow-2"></div>
 
@@ -140,49 +165,73 @@
         </div>
       </section>
 
-      <!--Acara-->
-      <section id="acara">
-        <h2>ACARA</h2>
+      <!-- Acara -->
+      <section id="acara" class="acara">
+        <div class="judul-seksi">
+          <span class="eyebrow">Dokumentasi</span>
+          <h2>Acara</h2>
+        </div>
 
-        <article>
-          <h3>Turnamen KEMATIF</h3>
-          <p>Kompetisi dan kegiatan bersama anggota.</p>
-          <img src="assets/acara/acara-1.png" alt="Turnamen KEMATIF" />
-        </article>
+        <div class="grid-acara">
+          <article class="kartu-acara reveal">
+            <div class="foto">
+              <img src="assets/acara/acara-1.png" alt="Turnamen KEMATIF" loading="lazy" />
+            </div>
+            <div class="isi">
+              <h3>Turnamen KEMATIF</h3>
+              <p>Kompetisi dan kegiatan bersama anggota.</p>
+            </div>
+          </article>
 
-        <article>
-          <h3>Momen Apresiasi dan Pengakuan Prestasi</h3>
-          <p>Momen apresiasi dan pengakuan prestasi anggota.</p>
-          <img src="assets/acara/acara-2.png" alt="Apresiasi Anggota" />
-        </article>
+          <article class="kartu-acara reveal">
+            <div class="foto">
+              <img src="assets/acara/acara-2.png" alt="Apresiasi Anggota" loading="lazy" />
+            </div>
+            <div class="isi">
+              <h3>Momen Apresiasi dan Pengakuan Prestasi</h3>
+              <p>Momen apresiasi dan pengakuan prestasi anggota.</p>
+            </div>
+          </article>
 
-        <article>
-          <h3>Kegiatan Kebersamaan</h3>
-          <p>Aktivitas yang memperkuat ikatan anggota.</p>
-          <img src="assets/acara/acara-3.png" alt="Kegiatan Kebersamaan" />
-        </article>
+          <article class="kartu-acara reveal">
+            <div class="foto">
+              <img src="assets/acara/acara-3.png" alt="Kegiatan Kebersamaan" loading="lazy" />
+            </div>
+            <div class="isi">
+              <h3>Kegiatan Kebersamaan</h3>
+              <p>Aktivitas yang memperkuat ikatan anggota.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <!--Struktur-->
-      <section id="struktur">
-        <h2>STRUKTUR ANGGOTA</h2>
+      <!-- Struktur -->
+      <section id="struktur" class="struktur">
+        <div class="judul-seksi">
+          <span class="eyebrow">Organisasi</span>
+          <h2>Struktur Anggota</h2>
+        </div>
 
-        <article>
-          <img src="assets/divisi/kabinet.jpeg" alt="Kabinet Nawadikara" />
-          <h3>Kabinet Nawadikara</h3>
-          <h4>Struktur organisasi yang terstruktur dan terarah</h4>
-          <p>
-            Kabinet Nawadikara menampilkan wajah organisasi yang modern, rapi,
-            dan siap diakses oleh seluruh anggota.
-          </p>
-          <a href="struktur.html">Lihat Struktur Lengkap</a>
+        <article class="kartu-struktur reveal">
+          <div class="foto">
+            <img src="assets/divisi/kabinet.jpeg" alt="Kabinet Nawadikara" loading="lazy" />
+          </div>
+          <div class="isi">
+            <h3>Kabinet Nawadikara</h3>
+            <h4>Struktur organisasi yang terstruktur dan terarah</h4>
+            <p>
+              Kabinet Nawadikara menampilkan wajah organisasi yang modern,
+              rapi, dan siap diakses oleh seluruh anggota.
+            </p>
+            <a class="btn btn-biru" href="struktur.html">Lihat Struktur Lengkap <span>→</span></a>
+          </div>
         </article>
       </section>
     </main>
 
     <footer>
       <div class="footer-atas">
-        <div>
+        <div class="footer-brand">
           <img src="assets/logo-kematif.png" alt="Logo KEMATIF" width="100" />
 
           <p>
@@ -190,17 +239,13 @@
             Kabupaten Jember, Jawa Timur 68121
           </p>
 
-          <div>
-            <a href="https://www.instagram.com/kematif_polije/" target="_blank"
-              >Instagram</a
-            >
-            <a href="https://www.tiktok.com/@kematif_polije" target="_blank"
-              >TikTok</a
-            >
+          <div class="sosmed">
+            <a href="https://www.instagram.com/kematif_polije/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@kematif_polije" target="_blank" rel="noopener">TikTok</a>
           </div>
         </div>
 
-        <div>
+        <div class="footer-nav">
           <h3>Navigasi</h3>
           <ul>
             <li><a href="#tentang-kami">Tentang Kami</a></li>
