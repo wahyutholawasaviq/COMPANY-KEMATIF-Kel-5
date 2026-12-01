@@ -29,115 +29,105 @@
         <ul>
           <li><a href="index.html">Beranda</a></li>
           <li><a href="tentang-kami.html">Tentang Kami</a></li>
-          <li><a href="#acara">Acara</a></li>
+          <li><a href="acara.html">Acara</a></li>
           <li><a href="#struktur" class="active">Struktur</a></li>
           <li><a class="nav-login" href="login.html">Login</a></li>
         </ul>
       </nav>
     </header>
 
-    <main id="struktur">
-      <h1>Struktur Anggota<br />Kema<span>tif</span></h1>
-      <p class="sub">
-        Klik salah satu lingkaran untuk melihat fungsi divisinya.
-      </p>
+    <main>
+      <section class="section-judul">
+        <h1>Struktur Anggota<br /><span>KEMATIF</span></h1>
+        <p>Kenali struktur anggota di KEMATIF</p>
+      </section>
+    
 
-      <div class="chart" id="chart">
-        <svg
-          class="lines"
-          id="lines"
-          viewBox="0 0 760 640"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        ></svg>
-      </div>
-    </main>
-
-    <section class="pk" id="proker" aria-labelledby="pk-judul">
-      <div class="pk-kepala">
-        <h2 id="pk-judul">Timeline Program Kerja</h2>
-        <p>
-          Jejak kegiatan KEMATIF dari waktu ke waktu. Geser ke samping atau
-          pilih divisi untuk menyaring.
-        </p>
-      </div>
-
-      <div
-        class="pk-chip-wrap"
-        id="pk-chip"
-        role="group"
-        aria-label="Filter divisi"
-      ></div>
-
-      <div class="pk-panggung">
-        <button
-          class="pk-panah"
-          id="pk-kiri"
-          type="button"
-          aria-label="Geser ke kiri"
-        >
-          ‹
-        </button>
-        <div
-          class="pk-timeline"
-          id="pk-timeline"
-          tabindex="0"
-          aria-label="Timeline program kerja"
-        ></div>
-        <button
-          class="pk-panah"
-          id="pk-kanan"
-          type="button"
-          aria-label="Geser ke kanan"
-        >
-          ›
-        </button>
-      </div>
-
-      <div class="pk-bagian-divisi">
-        <div class="pk-kepala">
-          <h2>Kenali Divisi Kami</h2>
+      <section class="pk" id="proker" aria-labelledby="pk-judul">
+        <div class="pk-kepala reveal">
+          <h2 id="pk-judul">Timeline Program Kerja</h2>
           <p>
-            Ketuk kartu untuk membalik dan melihat tugas serta program kerja
-            tiap divisi.
+            Jejak kegiatan KEMATIF dari waktu ke waktu. Geser ke samping atau
+            pilih divisi untuk menyaring.
           </p>
         </div>
-        <div class="pk-kartu-grid" id="pk-divisi"></div>
-      </div>
-    </section>
 
-    <div class="overlay" id="overlay" aria-hidden="true">
-      <div
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="m-judul"
-      >
-        <button class="close" id="close" type="button" aria-label="Tutup">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
-            aria-hidden="true"
+        <div
+          class="pk-chip-wrap reveal"
+          id="pk-chip"
+          role="group"
+          aria-label="Filter divisi"
+        ></div>
+
+        <div class="pk-panggung reveal">
+          <button
+            class="pk-panah"
+            id="pk-kiri"
+            type="button"
+            aria-label="Geser ke kiri"
           >
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
-        <div class="m-photo" id="m-photo"></div>
-        <div class="m-info">
-          <span class="tag" id="m-tag"></span>
-          <h2 id="m-judul"></h2>
-          <p id="m-desc"></p>
-          <h3>Tugas utama</h3>
-          <ul id="m-tugas"></ul>
+            ‹
+          </button>
+          <div
+            class="pk-timeline"
+            id="pk-timeline"
+            tabindex="0"
+            aria-label="Timeline program kerja"
+          ></div>
+          <button
+            class="pk-panah"
+            id="pk-kanan"
+            type="button"
+            aria-label="Geser ke kanan"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="pk-bagian-divisi">
+          <div class="pk-kepala reveal">
+            <h2>Kenali Divisi Kami</h2>
+            <p>
+              Ketuk kartu untuk membalik dan melihat tugas serta program kerja
+              tiap divisi.
+            </p>
+          </div>
+          <div class="pk-kartu-grid reveal" id="pk-divisi"></div>
+        </div>
+      </section>
+
+      <div class="overlay" id="overlay" aria-hidden="true">
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="m-judul"
+        >
+          <button class="close" id="close" type="button" aria-label="Tutup">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <div class="m-photo" id="m-photo"></div>
+          <div class="m-info">
+            <span class="tag" id="m-tag"></span>
+            <h2 id="m-judul"></h2>
+            <p id="m-desc"></p>
+            <h3>Tugas utama</h3>
+            <ul id="m-tugas"></ul>
+          </div>
         </div>
       </div>
-    </div>
-
+    </main>
     <footer>
       <div class="footer-atas">
         <div class="footer-brand">
@@ -165,12 +155,13 @@
         </div>
       </div>
 
-      <p class="copyright">©COMPANY KEMATIF</p>
+      <p class="copyright">©COMPANY KEMATIF | KELUARGA SELAMANYA</p>
     </footer>
 
 
     <script src="js/struktur.js"></script>
     <script src="js/data-kegiatan.js"></script>
     <script src="js/proker.js"></script>
+    <script src="js/index.js"></script>
   </body>
 </html>

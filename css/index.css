@@ -770,6 +770,10 @@ main > section.layanan {
   color: var(--muted);
 }
 
+.button-acara{
+  margin-top: 44px;
+}
+
 /* =========================================
    STRUKTUR
 ========================================= */
