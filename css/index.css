@@ -476,7 +476,7 @@ main > section.layanan {
 .kartu {
   position: relative;
   padding: 28px 22px;
-  text-align: left;
+  text-align: justify;
   background: var(--kaca);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 22px;
@@ -877,99 +877,487 @@ main > section.struktur {
 
 footer {
   position: relative;
-  padding: 50px 7% 0;
-  color: white;
-  background:
-    radial-gradient(
-      500px 240px at 90% 0%,
-      rgba(67, 198, 232, 0.22),
-      transparent 60%
-    ),
-    linear-gradient(135deg, #07213a 0%, #0f4c81 100%);
+  overflow: hidden;
+  color: #e4f3fc;
+  background: var(--navy);
   border-radius: 40px 40px 0 0;
 }
 
-.footer-atas {
+footer a {
+  color: inherit;
+}
+
+/* Lampu sorot yang mengikuti kursor */
+.ft-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(67, 198, 232, 0.16),
+    transparent 70%
+  );
+}
+
+footer.sorot .ft-spot {
+  opacity: 1;
+}
+
+/* Hiasan lingkaran */
+.ft-deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ft-deco-1 {
+  width: 260px;
+  height: 260px;
+  right: -80px;
+  top: 140px;
+  background: var(--biru);
+  opacity: 0.55;
+}
+
+.ft-deco-2 {
+  width: 120px;
+  height: 120px;
+  left: -34px;
+  top: 260px;
+  border: 1px dashed var(--emas);
+  opacity: 0.5;
+}
+
+.ft-cta,
+.ft-grid,
+.ft-mq,
+.ft-wm-wrap,
+.ft-bawah {
+  position: relative;
+}
+
+/* Banner ajakan */
+.ft-cta {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: min(1100px, 88%);
+  margin: 36px auto 0;
+  padding: 26px 32px;
+  color: #3a2a05;
+  background: var(--emas);
+  border-radius: 24px;
 }
 
-.footer-brand {
-  width: 65%;
+.ft-cta-kecil {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.75;
 }
 
-.footer-brand img {
-  width: 96px;
-  height: auto;
-  object-fit: contain;
-  margin-bottom: 16px;
+.ft-cta-judul {
+  margin-top: 4px;
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 800;
+  line-height: 1.3;
 }
 
-.footer-brand p {
-  max-width: 430px;
-  margin-bottom: 18px;
+.ft-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
   font-size: 13px;
-  line-height: 1.8;
-  color: #cfe5f4;
-}
-
-.sosmed {
-  display: flex;
-  gap: 10px;
-}
-
-.sosmed a {
-  padding: 8px 18px;
-  font-size: 12px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 700;
+  color: white;
+  background: var(--navy);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
 }
 
-.sosmed a:hover {
-  background: white;
-  color: var(--biru);
+.ft-cta-btn:hover {
   transform: translateY(-3px);
 }
 
-.footer-nav {
-  min-width: 140px;
+/* Tiga kolom */
+.ft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  width: min(1100px, 88%);
+  margin: 0 auto;
+  padding: 44px 0 40px;
 }
 
-.footer-nav h3 {
+.ft-brand-atas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ft-logo {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--biru);
+  border: 1.5px solid var(--emas);
+}
+
+.ft-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ft-nama {
+  font-size: 17px;
+  font-weight: 800;
+  color: white;
+}
+
+.ft-kampus {
+  font-size: 12px;
+  color: #8fb6d2;
+}
+
+.ft-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b9d3e6;
+}
+
+.ft-info > i {
+  margin-top: 2px;
+  font-size: 18px;
+  color: var(--cyan);
+}
+
+.ft-info-mail {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ft-info-mail > i {
+  margin-top: 0;
+}
+
+.ft-salin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  color: #8fb6d2;
+  background: transparent;
+  border: 1px solid #2a5f8f;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ft-salin:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.ft-salin.berhasil {
+  color: var(--navy);
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.ft-nav h3,
+.ft-sosmed h3 {
   margin-bottom: 14px;
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   color: var(--emas);
 }
 
-footer ul {
+.ft-nav ul {
   list-style: none;
 }
 
-footer ul li {
-  margin-bottom: 9px;
+.ft-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #b9d3e6;
 }
 
-footer ul li a {
-  font-size: 13px;
-  color: #cfe5f4;
+.ft-nav a i {
+  font-size: 16px;
+  color: var(--emas);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.25s ease;
 }
 
-footer ul li a:hover {
+.ft-nav a:hover {
   color: white;
   padding-left: 6px;
 }
 
-.copyright {
-  margin-top: 34px;
-  padding: 18px 0;
-  text-align: center;
+.ft-nav a:hover i {
+  opacity: 1;
+  transform: none;
+}
+
+.ft-sosmed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ft-sosmed-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  font-size: 21px;
+  color: #e4f3fc;
+  background: #0f3a63;
+  border: 1px solid #2a5f8f;
+  border-radius: 14px;
+}
+
+.ft-sosmed-list a:hover {
+  color: #3a2a05;
+  background: var(--emas);
+  border-color: var(--emas);
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+/* Teks berjalan */
+.ft-mq {
+  display: flex;
+  overflow: hidden;
+  padding: 13px 0;
+  background: #0a2c4d;
+  border-top: 1px solid #1d4a74;
+  border-bottom: 1px solid #1d4a74;
+}
+
+.ft-mq-grup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 44px;
+  min-width: 100%;
+  padding: 0 22px;
+  animation: ft-jalan 32s linear infinite;
+}
+
+.ft-mq:hover .ft-mq-grup {
+  animation-play-state: paused;
+}
+
+.ft-mq-grup span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #cfe5f4;
+}
+
+.ft-mq-grup span.g {
+  color: var(--emas);
+}
+
+.ft-mq-grup b {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  transform: rotate(45deg);
+}
+
+/* Tulisan besar KEMATIF */
+.ft-wm-wrap {
+  overflow: hidden;
+  padding: 34px 0 10px;
+  user-select: none;
+}
+
+.ft-wm {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(44px, 14vw, 200px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.ft-wm span {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #2a5f8f;
+  text-shadow: 0 0 0 rgba(67, 198, 232, 0);
+  cursor: default;
+  transition:
+    color 1.1s ease,
+    -webkit-text-stroke-color 1.1s ease,
+    transform 1.1s ease,
+    text-shadow 1.1s ease;
+}
+
+.ft-wm span:hover {
+  color: var(--cyan);
+  -webkit-text-stroke-color: #9ceaff;
+  transform: translateY(-10px);
+  text-shadow:
+    0 0 14px rgba(67, 198, 232, 0.9),
+    0 0 36px rgba(67, 198, 232, 0.6);
+  transition-duration: 0.15s;
+}
+
+.ft-wm span:nth-child(even):hover {
+  color: var(--emas);
+  -webkit-text-stroke-color: #fff0c4;
+  text-shadow:
+    0 0 14px rgba(232, 193, 112, 0.9),
+    0 0 36px rgba(232, 193, 112, 0.6);
+}
+
+/* Bar bawah */
+.ft-bawah {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 7%;
+  background: #05192d;
+  border-top: 1px solid #1d4a74;
+}
+
+.ft-copy,
+.ft-jam {
   font-size: 12px;
-  color: #b9d3e6;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #8fb6d2;
+}
+
+.ft-jam {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-jam span {
+  color: #e4f3fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-titik {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #43e88a;
+  animation: ft-denyut 1.8s ease-out infinite;
+}
+
+.ft-atas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 12px;
+  color: #cfe5f4;
+  background: transparent;
+  border: 1px solid #2a5f8f;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ft-atas:hover {
+  color: var(--navy);
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.ft-atas:hover i {
+  animation: ft-naik 0.6s ease infinite;
+}
+
+@keyframes ft-jalan {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes ft-naik {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ft-denyut {
+  0% {
+    box-shadow: 0 0 0 0 rgba(67, 232, 138, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgba(67, 232, 138, 0);
+  }
+}
+
+/* Footer responsive */
+@media screen and (max-width: 768px) {
+  footer {
+    border-radius: 28px 28px 0 0;
+  }
+
+  .ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .ft-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .ft-cta {
+    padding: 22px 20px;
+  }
+
+  .ft-grid {
+    padding: 34px 0 30px;
+  }
+
+  .ft-bawah {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-mq-grup,
+  .ft-titik {
+    animation: none;
+  }
 }
 
 /* =========================================
@@ -1193,20 +1581,7 @@ footer ul li a:hover {
     font-size: 22px;
   }
 
-  footer {
-    padding: 36px 22px 0;
-    border-radius: 28px 28px 0 0;
-  }
 
-  .footer-atas {
-    flex-direction: column;
-    gap: 26px;
-  }
-
-  .footer-brand,
-  .footer-nav {
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
