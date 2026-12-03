@@ -69,7 +69,7 @@ if ("IntersectionObserver" in window) {
   itemReveal.forEach((el) => el.classList.add("tampil"));
 }
 
-/* ===== FOOTER ===== */
+//* ===== FOOTER ===== */
 const footer = document.getElementById("footer");
 
 if (footer) {
