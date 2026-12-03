@@ -3,6 +3,55 @@
    Dipakai di struktur.html (memakai variabel --blue, --border, dll).
    ============================================================ */
 
+.modal {
+  grid-template-rows: minmax(0, 1fr); 
+}
+
+.m-info {
+
+  min-height: 0;                       
+  max-height: calc(100vh - 48px);      
+  overscroll-behavior: contain;        
+}
+
+.m-proker {
+  list-style: none;
+  margin-left: 0 !important;
+  display: grid;
+  gap: 10px;
+}
+.m-proker li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: rgba(67, 198, 232, 0.14);
+  border-left: 4px solid var(--cyan);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.m-proker li strong { color: var(--navy); }
+.m-proker li small { color: var(--muted); font-size: 12px; }
+.m-proker li.kosong {
+  background: none;
+  border-left-color: var(--garis);
+  color: var(--muted);
+  font-style: italic;
+}
+.m-lihat {
+  align-self: flex-start;
+  padding: 9px 16px;
+  font: 700 13px inherit;
+  font-family: inherit;
+  color: #fff;
+  background: var(--biru);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.m-lihat[hidden] { display: none; }
+
 .pk {
     width: 100%;
     max-width: 1200px;
@@ -269,11 +318,16 @@
 }
 
 @media (max-width: 820px) {
-    .pk { padding: 16px 14px 32px; }
-    .pk-kepala h2 { font-size: 24px; }
-    .pk-panah { display: none; } /* di layar sentuh cukup geser dengan jari */
-    .fl { height: 420px; }
-    .pk-item { width: 262px; }
+  .modal {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;   /* tambahkan */
+    overflow-y: auto;
+  }
+  .m-info {
+    padding: 28px 24px 28px;
+    overflow: visible;
+    max-height: none;           /* tambahkan */
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

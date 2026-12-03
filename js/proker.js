@@ -113,77 +113,7 @@
     wTimeline.addEventListener("scroll", perbaruiPanah, { passive: true });
     window.addEventListener("resize", perbaruiPanah);
 
-    /* ============ KARTU DIVISI (FLIP) ============ */
-    var wKartu = document.getElementById("pk-divisi");
-
-    function balik(kartu, nyala) {
-        var buka = typeof nyala === "boolean" ? nyala : !kartu.classList.contains("terbalik");
-        kartu.classList.toggle("terbalik", buka);
-        kartu.setAttribute("aria-pressed", buka);
-        kartu.querySelector(".fl-depan").setAttribute("aria-hidden", buka);
-        kartu.querySelector(".fl-belakang").setAttribute("aria-hidden", !buka);
-    }
-
-    DIVISI.forEach(function (d) {
-        var kartu = el("div", "fl");
-        kartu.setAttribute("role", "button");
-        kartu.tabIndex = 0;
-        kartu.setAttribute("aria-pressed", "false");
-        kartu.setAttribute("aria-label", "Divisi " + d.nama + ", tekan untuk membalik kartu");
-        kartu.style.setProperty("--w", WARNA[d.id] || "#0f4c81");
-
-        var dalam = el("div", "fl-dalam");
-
-        // Depan
-        var depan = el("div", "fl-depan");
-        var foto = el("div", "fl-foto");
-        pasangFoto(d.foto, function (img) { foto.appendChild(img); }, function () { foto.classList.add("nofoto"); });
-        var teksDepan = el("div", "fl-teks");
-        teksDepan.append(el("h3", "", d.nama), el("span", "", "Ketuk untuk melihat tugas ↻"));
-        depan.append(foto, teksDepan);
-
-        // Belakang
-        var belakang = el("div", "fl-belakang");
-        belakang.setAttribute("aria-hidden", "true");
-        depan.setAttribute("aria-hidden", "false");
-        belakang.appendChild(el("h3", "", d.nama));
-        belakang.appendChild(el("p", "fl-info", d.info));
-        belakang.appendChild(el("h4", "", "Tugas utama"));
-        var ul = el("ul");
-        d.tugas.forEach(function (t) { ul.appendChild(el("li", "", t)); });
-        belakang.appendChild(ul);
-
-        var proker = DATA.filter(function (k) { return k.divisi === d.id; });
-        belakang.appendChild(el("h4", "", "Program kerja"));
-        if (proker.length) {
-            var up = el("ul", "fl-proker");
-            proker.forEach(function (k) {
-                var p = k.tanggal.split("-");
-                up.appendChild(el("li", "", k.judul + " (" + Number(p[2]) + " " + BULAN[Number(p[1]) - 1] + ")"));
-            });
-            belakang.appendChild(up);
-            var lihat = el("button", "fl-lihat", "Lihat di timeline");
-            lihat.type = "button";
-            lihat.addEventListener("click", function (e) {
-                e.stopPropagation();
-                setFilter(d.id, true);
-            });
-            lihat.addEventListener("keydown", function (e) { e.stopPropagation(); });
-            belakang.appendChild(lihat);
-        } else {
-            belakang.appendChild(el("p", "fl-info", "Belum ada program kerja terjadwal."));
-        }
-
-        dalam.append(depan, belakang);
-        kartu.appendChild(dalam);
-
-        kartu.addEventListener("click", function () { balik(kartu); });
-        kartu.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); balik(kartu); }
-        });
-        wKartu.appendChild(kartu);
-    });
-
+window.pkSetFilter = setFilter; // dipanggil dari modal struktur
     gambarChip();
     gambarTimeline();
 })();

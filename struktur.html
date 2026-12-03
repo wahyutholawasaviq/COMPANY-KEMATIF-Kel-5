@@ -12,6 +12,11 @@
     />
     <link rel="stylesheet" href="css/proker.css" />
     <link rel="stylesheet" href="css/struktur.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="css/footer.css" />
   </head>
   <body>
     <header>
@@ -40,21 +45,39 @@
         <h1>Struktur Anggota<br /><span>KEMATIF</span></h1>
         <p>Kenali struktur anggota di KEMATIF</p>
       </section>
+      <section class="bagan" id="struktur" aria-labelledby="bg-judul">
+  <div class="bg-kepala reveal">
+    <span class="bg-eyebrow">Organisasi</span>
+    <h2 id="bg-judul">Bagan Struktur Anggota</h2>
+    <p>
+      Arahkan kursor ke kartu untuk melihat jalur komandonya, lalu klik untuk
+      melihat tugas tiap bagian.
+    </p>
+  </div>
+
+  <div class="bg-bar reveal">
+    <button class="bg-kabinet" id="bgKabinet" type="button">
+      <i class="ti ti-sparkles" aria-hidden="true"></i> Kabinet Nawadikara
+    </button>
+    <div class="bg-filter" id="bgFilter" role="group" aria-label="Sorot tingkatan">
+      <button type="button" class="aktif" data-level="semua" aria-pressed="true">Semua</button>
+      <button type="button" data-level="pimpinan" aria-pressed="false">Pimpinan</button>
+      <button type="button" data-level="inti" aria-pressed="false">Inti</button>
+      <button type="button" data-level="divisi" aria-pressed="false">Divisi</button>
+    </div>
+  </div>
+
+  <div class="bg-chart" id="bgChart">
+    <svg class="bg-garis" id="bgGaris" aria-hidden="true"></svg>
+    <div class="bg-level bg-l1" id="bgL1"></div>
+    <div class="bg-level bg-l2" id="bgL2"></div>
+    <div class="bg-level bg-l3" id="bgL3"></div>
+  </div>
+</section>
     
 
       <section class="pk" id="proker" aria-labelledby="pk-judul">
 
-        <div class="pk-bagian-divisi">
-          <div class="pk-kepala reveal">
-            <h2>Kenali Divisi Kami</h2>
-            <p>
-              Ketuk kartu untuk membalik dan melihat tugas serta program kerja
-              tiap divisi.
-            </p>
-          </div>
-          <div class="pk-kartu-grid reveal" id="pk-divisi"></div>
-        </div>
-        <br>
         <div class="pk-kepala reveal">
           <h2 id="pk-judul">Timeline Program Kerja</h2>
           <p>
@@ -124,44 +147,174 @@
             <p id="m-desc"></p>
             <h3>Tugas utama</h3>
             <ul id="m-tugas"></ul>
+            <h3>Program kerja</h3>
+            <ul id="m-proker" class="m-proker"></ul>
+            <button type="button" id="m-lihat" class="m-lihat">
+              Lihat di timeline <i class="ti ti-arrow-down" aria-hidden="true"></i>
+            </button>
+
+<div class="m-nav">
+  <button type="button" id="m-prev">
+    <i class="ti ti-arrow-left" aria-hidden="true"></i> Sebelumnya
+  </button>
+  <span id="m-hitung"></span>
+  <button type="button" id="m-next">
+    Berikutnya <i class="ti ti-arrow-right" aria-hidden="true"></i>
+  </button>
+</div>
           </div>
         </div>
       </div>
     </main>
-    <footer>
-      <div class="footer-atas">
-        <div class="footer-brand">
-          <img src="assets/logo-kematif.png" alt="Logo KEMATIF" width="100" />
+    <footer id="footer">
+  <div class="ft-spot"></div>
+  <div class="ft-deco ft-deco-1"></div>
+  <div class="ft-deco ft-deco-2"></div>
 
-          <p>
-            Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari,
-            Kabupaten Jember, Jawa Timur 68121
-          </p>
-          <p>kematif.polije@gmail.com</p>
+  <!-- Banner ajakan -->
+  <div class="ft-cta">
+    <div>
+      <p class="ft-cta-kecil">Keluarga selamanya</p>
+      <p class="ft-cta-judul">Ikuti kabar terbaru KEMATIF</p>
+    </div>
+    <a
+      class="ft-cta-btn"
+      href="https://www.instagram.com/kematif_polije/"
+      target="_blank"
+      rel="noopener"
+    >
+      Ikuti di Instagram <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </div>
 
-          <div class="sosmed">
-            <a href="https://www.instagram.com/kematif_polije/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.tiktok.com/@kematif_polije" target="_blank" rel="noopener">TikTok</a>
-          </div>
+  <!-- Tiga kolom -->
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="ft-brand-atas">
+        <div class="ft-logo">
+          <img src="assets/logo-kematif.png" alt="Logo KEMATIF" />
         </div>
-
-        <div class="footer-nav">
-          <h3>Navigasi</h3>
-          <ul>
-            <li><a href="tentang-kami.html">Tentang Kami</a></li>
-            <li><a href="acara.html">Acara</a></li>
-            <li><a href="struktur.html">Struktur</a></li>
-          </ul>
+        <div>
+          <p class="ft-nama">KEMATIF</p>
+          <p class="ft-kampus">Politeknik Negeri Jember</p>
         </div>
       </div>
 
-      <p class="copyright">©COMPANY KEMATIF | KELUARGA SELAMANYA</p>
-    </footer>
+      <div class="ft-info">
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        <span>
+          Jl. Mastrip No.164, Lingkungan Panji, Tegalgede, Kec. Sumbersari,
+          Kabupaten Jember, Jawa Timur 68121
+        </span>
+      </div>
+
+      <div class="ft-info ft-info-mail">
+        <i class="ti ti-mail" aria-hidden="true"></i>
+        <span id="ftEmail">kematif.polije@gmail.com</span>
+        <button class="ft-salin" id="ftSalin" type="button">
+          <i class="ti ti-copy" aria-hidden="true"></i>
+          <span id="ftSalinTeks">Salin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ft-nav">
+      <h3>Jelajahi</h3>
+      <ul>
+        <li>
+          <a href="tentang-kami.html"
+            ><i class="ti ti-arrow-right" aria-hidden="true"></i>Tentang Kami</a
+          >
+        </li>
+        <li>
+          <a href="acara.html"
+            ><i class="ti ti-arrow-right" aria-hidden="true"></i>Acara</a
+          >
+        </li>
+        <li>
+          <a href="struktur.html"
+            ><i class="ti ti-arrow-right" aria-hidden="true"></i>Struktur</a
+          >
+        </li>
+        <li>
+          <a href="login.html"
+            ><i class="ti ti-arrow-right" aria-hidden="true"></i>Login</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="ft-sosmed">
+      <h3>Sosial media</h3>
+      <div class="ft-sosmed-list">
+        <a
+          href="https://www.instagram.com/kematif_polije/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram"
+          ><i class="ti ti-brand-instagram" aria-hidden="true"></i
+        ></a>
+        <a
+          href="https://www.tiktok.com/@kematif_polije"
+          target="_blank"
+          rel="noopener"
+          aria-label="TikTok"
+          ><i class="ti ti-brand-tiktok" aria-hidden="true"></i
+        ></a>
+        <a
+          href="https://www.youtube.com/@kematif.polije"
+          target="_blank"
+          rel="noopener"
+          aria-label="YouTube"
+          ><i class="ti ti-brand-youtube" aria-hidden="true"></i
+        ></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teks berjalan -->
+  <div class="ft-mq" aria-hidden="true">
+    <div class="ft-mq-grup">
+      <span class="g">Keluarga selamanya</span><b></b>
+      <span>Kolaborasi</span><b></b>
+      <span class="g">Kepemimpinan</span><b></b>
+      <span>Komunitas</span><b></b>
+      <span class="g">Aspiratif</span><b></b>
+    </div>
+    <div class="ft-mq-grup">
+      <span class="g">Keluarga selamanya</span><b></b>
+      <span>Kolaborasi</span><b></b>
+      <span class="g">Kepemimpinan</span><b></b>
+      <span>Komunitas</span><b></b>
+      <span class="g">Aspiratif</span><b></b>
+    </div>
+  </div>
+
+  <!-- Tulisan besar interaktif -->
+  <div class="ft-wm-wrap">
+    <p class="ft-wm" aria-hidden="true">
+      <span>K</span><span>E</span><span>M</span><span>A</span><span>T</span
+      ><span>I</span><span>F</span>
+    </p>
+  </div>
+
+  <!-- Bar bawah -->
+  <div class="ft-bawah">
+    <span class="ft-copy">©COMPANY KEMATIF | KELUARGA SELAMANYA</span>
+    <span class="ft-jam"
+      ><i class="ft-titik"></i>Jember <span id="ftJam"></span
+    ></span>
+    <button class="ft-atas" id="ftAtas" type="button">
+      Kembali ke atas <i class="ti ti-arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+</footer>
 
 
     <script src="js/struktur.js"></script>
     <script src="js/data-kegiatan.js"></script>
     <script src="js/proker.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/footer.js"></script>
   </body>
 </html>
