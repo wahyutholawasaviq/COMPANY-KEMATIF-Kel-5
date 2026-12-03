@@ -38,10 +38,29 @@ body {
   overflow-x: hidden;
   /* Background gradasi mengikuti tema biru */
   background:
-    radial-gradient(900px 500px at 8% 18%, rgba(67, 198, 232, 0.28), transparent 60%),
-    radial-gradient(800px 520px at 95% 45%, rgba(15, 76, 129, 0.16), transparent 60%),
-    radial-gradient(700px 500px at 10% 85%, rgba(232, 193, 112, 0.16), transparent 60%),
-    linear-gradient(180deg, #eaf6fe 0%, #d5ebf8 30%, #c2e0f3 55%, #dcf0fa 80%, #eef8fd 100%);
+    radial-gradient(
+      900px 500px at 8% 18%,
+      rgba(67, 198, 232, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 520px at 95% 45%,
+      rgba(15, 76, 129, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 500px at 10% 85%,
+      rgba(232, 193, 112, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #eaf6fe 0%,
+      #d5ebf8 30%,
+      #c2e0f3 55%,
+      #dcf0fa 80%,
+      #eef8fd 100%
+    );
   background-attachment: fixed;
 }
 
@@ -81,7 +100,11 @@ header {
 }
 
 header.muncul {
-  background: linear-gradient(100deg, rgba(7, 33, 58, 0.94), rgba(15, 76, 129, 0.94));
+  background: linear-gradient(
+    100deg,
+    rgba(7, 33, 58, 0.94),
+    rgba(15, 76, 129, 0.94)
+  );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -301,8 +324,16 @@ main section {
   padding: 90px 7% 0;
   color: white;
   background:
-    radial-gradient(700px 380px at 15% 10%, rgba(67, 198, 232, 0.4), transparent 60%),
-    radial-gradient(600px 380px at 90% 90%, rgba(232, 193, 112, 0.22), transparent 60%),
+    radial-gradient(
+      700px 380px at 15% 10%,
+      rgba(67, 198, 232, 0.4),
+      transparent 60%
+    ),
+    radial-gradient(
+      600px 380px at 90% 90%,
+      rgba(232, 193, 112, 0.22),
+      transparent 60%
+    ),
     linear-gradient(135deg, #07213a 0%, #0f4c81 45%, #1686b8 80%, #43c6e8 100%);
   border-radius: 0 0 48px 48px;
 }
@@ -319,7 +350,10 @@ main section {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
   background-size: 26px 26px;
   mask-image: linear-gradient(180deg, #000, transparent 75%);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
@@ -386,10 +420,11 @@ main section {
 }
 
 .hero-teks p {
-  max-width: 560px;
+  max-width: 600px;
   margin: 0 auto 28px;
-  font-size: 16px;
+  font-size: 15px;
   color: #d8f0fb;
+  justify-content: center;
 }
 
 .hero-aksi {
@@ -770,7 +805,7 @@ main > section.layanan {
   color: var(--muted);
 }
 
-.button-acara{
+.button-acara {
   margin-top: 44px;
 }
 
@@ -845,7 +880,11 @@ footer {
   padding: 50px 7% 0;
   color: white;
   background:
-    radial-gradient(500px 240px at 90% 0%, rgba(67, 198, 232, 0.22), transparent 60%),
+    radial-gradient(
+      500px 240px at 90% 0%,
+      rgba(67, 198, 232, 0.22),
+      transparent 60%
+    ),
     linear-gradient(135deg, #07213a 0%, #0f4c81 100%);
   border-radius: 40px 40px 0 0;
 }
