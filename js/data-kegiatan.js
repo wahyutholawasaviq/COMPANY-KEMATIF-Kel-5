@@ -81,4 +81,16 @@ window.KEGIATAN_KEMATIF = [
     foto: 'assets/kegiatan anggota/wda-anggota.jpeg',
     ket: "Belajar merancang antarmuka aplikasi bersama dari dasar.",
   },
+  {
+    id: 7,
+    judul: "Pameran TIF Exhibition",
+    tema: "t6",
+    status: "soon",
+    divisi: "Semua Divisi",
+    tanggal: "2026-12-10",
+    jam: "07.00 WIB",
+    tempat: "Gedung JTI",
+    foto: 'assets/kegiatan anggota/pelatihan-kepemimpinan.webp',
+    ket: "Wadah bagi mahasiswa Teknik Informatika untuk menampilkan berbagai karya....",
+  },
 ];
